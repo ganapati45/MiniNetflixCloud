@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fault Tolerance Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h1>Fault Tolerance & High Availability</h1>
+
+    <div>
+        <a href="/dashboard" class="logout-btn">Dashboard</a>
+        <a href="/home" class="logout-btn">Movies</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>Server Failure Simulation</h2>
+
+    <div class="movie-container">
+        {% for server in servers %}
+        <div class="movie-card float-card">
+            <h3>{{ server.name }}</h3>
+            <p>Status: {{ server.status }}</p>
+            <p>Traffic: {{ server.traffic }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="video-box">
+        <h2>Automatic Failover</h2>
+        <p>When the primary server fails, traffic is automatically redirected to backup servers.</p>
+        <p>This keeps the streaming service available without interruption.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

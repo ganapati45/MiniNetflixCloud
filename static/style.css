@@ -1,0 +1,317 @@
+/* body {
+    margin: 0;
+    padding: 0;
+    background-color: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.top-bar {
+    background-color: black;
+    padding: 15px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar h1 {
+    color: red;
+}
+
+.container {
+    padding: 30px;
+}
+
+.movie-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.movie-card {
+    background-color: #222;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.movie-card h3 {
+    color: red;
+}
+
+button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+.login-box {
+    width: 350px;
+    margin: 120px auto;
+    background-color: #222;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: red;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+.play-container {
+    text-align: center;
+    padding: 50px;
+}
+
+.video-box {
+    background-color: #222;
+    padding: 40px;
+    margin: 30px auto;
+    width: 60%;
+    border-radius: 10px;
+}
+
+.logout-btn {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+} */
+
+body {
+    margin: 0;
+    background-color: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.top-bar {
+    background-color: black;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar h1 {
+    color: #e50914;
+}
+
+.logout-btn {
+    color: white;
+    margin-left: 18px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    padding: 35px;
+}
+
+.movie-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.movie-card {
+    background-color: #222;
+    width: 240px;
+    min-height: 150px;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px black;
+}
+
+.movie-card h3 {
+    color: #e50914;
+}
+
+button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+.login-box {
+    width: 360px;
+    margin: 120px auto;
+    background-color: #222;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px black;
+}
+
+.login-box h1 {
+    color: #e50914;
+}
+
+.login-box input {
+    width: 92%;
+    padding: 13px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+}
+
+.play-container {
+    text-align: center;
+    padding: 45px;
+}
+
+.video-box {
+    background-color: #222;
+    padding: 30px;
+    margin: 25px auto;
+    width: 70%;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 0 10px black;
+}
+
+.video-box h2 {
+    color: #e50914;
+    text-align: center;
+}
+
+.video-box p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.compare-table {
+    width: 80%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: #222;
+}
+
+.compare-table th,
+.compare-table td {
+    border: 1px solid #444;
+    padding: 18px;
+    text-align: left;
+}
+
+.compare-table th {
+    color: #e50914;
+}
+
+.stream-box {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    background: red;
+    border-radius: 50%;
+    margin: auto;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+.buffer-box {
+    width: 80%;
+    height: 25px;
+    background: #444;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.buffer-fill {
+    height: 100%;
+    width: 0%;
+    background: red;
+    animation: buffering 4s forwards;
+}
+
+@keyframes buffering {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+.video-box p {
+    padding: 8px;
+    font-size: 18px;
+}
+
+.video-box p:hover {
+    background-color: #333;
+    border-radius: 5px;
+}
+
+.load-bar {
+    width: 100%;
+    height: 18px;
+    background: #444;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.load-fill {
+    height: 100%;
+    background: red;
+}
+
+.load-fill {
+    height: 100%;
+    background: #e50914;
+}
+
+.float-card {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playback Request Flow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h1>Playback Flow Simulation</h1>
+
+    <div>
+        <a href="/dashboard" class="logout-btn">Dashboard</a>
+        <a href="/home" class="logout-btn">Movies</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="play-container">
+
+    <h1>{{ movie.title }}</h1>
+    <h3>Category: {{ movie.category }}</h3>
+    <h3>Quality: {{ movie.quality }}</h3>
+
+    <p><b>Selected CDN Server:</b> {{ selected_cdn }}</p>
+
+    <div class="video-box">
+    <h2>Netflix Cloud Request Flow</h2>
+
+    {% for step in request_flow %}
+        <p>{{ step }}</p>
+    {% endfor %}
+
+    <div class="stream-box">
+        <div class="dot"></div>
+        <p>LIVE STREAMING FROM OPEN CONNECT CDN...</p>
+    </div>
+
+    <div class="buffer-box">
+    <div class="buffer-fill"></div>
+</div>
+
+<p>Buffering and adaptive streaming in progress...</p>
+
+</div>
+
+    <div class="video-box">
+        <h2>Watch History</h2>
+
+        {% for item in watch_history %}
+            <p>{{ item }}</p>
+        {% endfor %}
+    </div>
+
+    <a href="/home">
+        <button>Back to Movies</button>
+    </a>
+
+</div>
+
+</body>
+</html>

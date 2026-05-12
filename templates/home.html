@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Cloud Movies</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <h1>Netflix Cloud Streaming</h1>
+
+    <div>
+
+        Welcome, {{ user }}
+
+        <a href="/dashboard" class="logout-btn">
+            Dashboard
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2>Recommended Movies (AI Recommendation Service)</h2>
+
+    <div class="movie-container">
+
+        {% for movie in recommended %}
+
+        <div class="movie-card float-card">
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>Category: {{ movie.category }}</p>
+
+            <p>Streaming Quality: {{ movie.quality }}</p>
+
+            <a href="/play/{{ movie.id }}">
+                <button>Start Streaming</button>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Available Movies</h2>
+
+    <div class="movie-container">
+
+        {% for movie in movies %}
+
+        <div class="movie-card float-card">
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>Category: {{ movie.category }}</p>
+
+            <p>Cloud Playback Ready</p>
+
+            <a href="/play/{{ movie.id }}">
+                <button>Watch Now</button>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

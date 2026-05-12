@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Cloud Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <h1>Netflix Cloud Architecture</h1>
+
+    <div>
+        Welcome, {{ user }}
+
+        <a href="/home" class="logout-btn">
+            Movies
+        </a>
+
+        <a href="/report_features" class="logout-btn">
+    Features
+</a>
+
+        <a href="/architecture" class="logout-btn">
+    Architecture
+</a>
+
+        <a href="/bigdata_ai" class="logout-btn">
+    Big Data & AI
+</a>
+
+<a href="/autoscaling" class="logout-btn">
+    Auto Scaling
+</a>
+
+<a href="/comparison" class="logout-btn">Comparison</a>
+
+        <a href="/fault_tolerance" class="logout-btn">Fault Tolerance</a>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2>Overall Architecture</h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card float-card">
+            <h3>Client Layer</h3>
+
+            <p>
+                Smartphones, Smart TVs,
+                Laptops, Gaming Consoles
+            </p>
+        </div>
+
+        <div class="movie-card float-card">
+            <h3>AWS Backend Layer</h3>
+
+            <p>
+                Load Balancer, API Gateway,
+                Microservices, Cache, Database
+            </p>
+        </div>
+
+        <div class="movie-card float-card">
+            <h3>CDN Layer</h3>
+
+            <p>
+                Open Connect CDN,
+                Fast Global Streaming
+            </p>
+        </div>
+
+    </div>
+
+    <h2>Microservices Status</h2>
+
+    <div class="movie-container">
+
+        {% for service, status in microservices.items() %}
+
+        <div class="movie-card float-card">
+
+            <h3>{{ service }}</h3>
+
+            <p>Status: {{ status }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Cloud Computing Concepts Used</h2>
+
+    <div class="movie-container">
+
+        {% for concept in cloud_concepts %}
+
+        <div class="movie-card float-card">
+
+            <p>{{ concept }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Server Load Monitoring</h2>
+
+<div class="movie-container">
+
+    <div class="movie-card float-card">
+        <h3>AWS Server 1</h3>
+
+        <p>Load: 65%</p>
+
+        <div class="load-bar">
+            <div class="load-fill" style="width:65%"></div>
+        </div>
+    </div>
+
+    <div class="movie-card float-card">
+        <h3>AWS Server 2</h3>
+
+        <p>Load: 42%</p>
+
+        <div class="load-bar">
+            <div class="load-fill" style="width:42%"></div>
+        </div>
+    </div>
+
+    <div class="movie-card float-card">
+        <h3>AWS Server 3</h3>
+
+        <p>Load: 81%</p>
+
+        <div class="load-bar">
+            <div class="load-fill" style="width:81%"></div>
+        </div>
+    </div>
+
+</div>
+
+<h2>Cloud Infrastructure Status</h2>
+
+<div class="video-box">
+
+    <p>✓ AWS Services Running</p>
+    <p>✓ API Gateway Active</p>
+    <p>✓ CDN Network Healthy</p>
+    <p>✓ Database Connected</p>
+    <p>✓ Auto Scaling Enabled</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

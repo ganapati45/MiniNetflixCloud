@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Big Data and AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h1>Big Data & AI Integration</h1>
+
+    <div>
+        <a href="/dashboard" class="logout-btn">Dashboard</a>
+        <a href="/home" class="logout-btn">Movies</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>User Activity Analytics</h2>
+
+    <div class="video-box">
+        {% for key, value in analytics.items() %}
+            <p><b>{{ key }}:</b> {{ value }}</p>
+        {% endfor %}
+    </div>
+
+    <h2>Implemented Report Concepts</h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card float-card">
+            <h3>Event Streaming</h3>
+            <p>Each movie click is stored as user activity.</p>
+        </div>
+
+        <div class="movie-card float-card">
+            <h3>Viewing Pattern</h3>
+            <p>Watch history is used to understand user behavior.</p>
+        </div>
+
+        <div class="movie-card float-card">
+            <h3>AI Recommendation</h3>
+            <p>Recommended movies are shown based on user interest.</p>
+        </div>
+
+        <div class="movie-card float-card">
+            <h3>Content Popularity</h3>
+            <p>Watched movies help identify popular content.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

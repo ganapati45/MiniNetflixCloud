@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Scaling Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h1>Auto Scaling Simulation</h1>
+
+    <div>
+        <a href="/dashboard" class="logout-btn">Dashboard</a>
+        <a href="/home" class="logout-btn">Movies</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>AWS Server Load Monitoring</h2>
+
+    <div class="movie-container">
+
+        {% for server in servers %}
+
+        <div class="movie-card float-card">
+            <h3>{{ server.name }}</h3>
+            <p>Load: {{ server.load }}%</p>
+            <p>Status: {{ server.status }}</p>
+
+            <div class="buffer-box">
+                <div class="load-fill" style="width: {{ server.load }}%;"></div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if new_server_added %}
+    <div class="video-box">
+        <h2>Auto Scaling Triggered</h2>
+        <p>High traffic detected. A new cloud server is automatically added.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

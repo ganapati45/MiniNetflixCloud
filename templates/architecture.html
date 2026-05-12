@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Architecture Flow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <h1>Netflix Architecture Simulation</h1>
+
+    <div>
+
+        <a href="/dashboard" class="logout-btn">
+            Dashboard
+        </a>
+
+        <a href="/home" class="logout-btn">
+            Movies
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2>Complete Request Flow Architecture</h2>
+
+    <div class="video-box">
+
+        {% for step in architecture_steps %}
+
+            <p>
+                ➜ {{ step }}
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Architecture Summary</h2>
+
+    <div class="video-box">
+
+        <p>
+            User requests are first received by the
+            AWS Elastic Load Balancer.
+        </p>
+
+        <p>
+            API Gateway routes the request
+            to appropriate microservices.
+        </p>
+
+        <p>
+            Cache and databases provide fast responses.
+        </p>
+
+        <p>
+            Playback service communicates with
+            Open Connect CDN for efficient streaming.
+        </p>
+
+        <p>
+            Finally, media is streamed
+            to the client device.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

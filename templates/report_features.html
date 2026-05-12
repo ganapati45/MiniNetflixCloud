@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Cloud Report Features</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <h1>Netflix Cloud Report Implementation</h1>
+
+    <div>
+
+        <a href="/dashboard" class="logout-btn">
+            Dashboard
+        </a>
+
+        <a href="/home" class="logout-btn">
+            Movies
+        </a>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2>Cloud Service Models</h2>
+
+    <div class="movie-container">
+
+        {% for model in cloud_service_models %}
+
+        <div class="movie-card float-card">
+
+            <p>{{ model }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Security in Cloud Architecture</h2>
+
+    <div class="movie-container">
+
+        {% for security in security_features %}
+
+        <div class="movie-card">
+
+            <p>{{ security }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Fault Tolerance & High Availability</h2>
+
+    <div class="movie-container">
+
+        {% for item in fault_tolerance %}
+
+        <div class="movie-card float-card">
+
+            <p>{{ item }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h2>Public Cloud Deployment Model</h2>
+
+    <div class="video-box">
+
+        <p>
+            Netflix uses AWS Public Cloud infrastructure
+            for scalability, global availability,
+            automatic scaling, and efficient content delivery.
+        </p>
+
+        <p>
+            AWS provides virtual machines, storage,
+            networking services, monitoring tools,
+            and distributed cloud infrastructure.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
